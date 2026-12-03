@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  --color-rust-50: #fdf5f1;
+  --color-rust-100: #f9e6dc;
+  --color-rust-200: #f3cdba;
+  --color-rust-300: #e9a87f;
+  --color-rust-400: #db7d4e;
+  --color-rust-500: #c75c2a;
+  --color-rust-600: #a8491f;
+  --color-rust-700: #84391b;
+  --color-rust-800: #622e19;
+  --color-rust-900: #4e2818;
+
+  --color-forest-50: #f2f7f2;
+  --color-forest-100: #e0ebe0;
+  --color-forest-200: #c2d7c2;
+  --color-forest-300: #97b897;
+  --color-forest-400: #6b936b;
+  --color-forest-500: #4a764a;
+  --color-forest-600: #385c38;
+  --color-forest-700: #2d4a2d;
+  --color-forest-800: #243b24;
+  --color-forest-900: #1a2b1a;
+
+  --color-stone-bg: #f8f5f0;
+  --color-stone-card: #efe9e0;
+  --color-stone-dark: #2b2620;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f5f0;
+  color: #2b2620;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Hero gradient overlay — deep forest green to match red panda habitat */
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 43, 26, 0.55) 0%,
+    rgba(26, 43, 26, 0.3) 35%,
+    rgba(26, 43, 26, 0.65) 100%
+  );
+}
+
+/* Section fade-in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+/* Slow zoom for hero */
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.slow-zoom {
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+/* Marquee for testimonial backgrounds */
+@keyframes scrollLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.scroll-left {
+  animation: scrollLeft 40s linear infinite;
+}
+
+/* Scroll indicator bounce */
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+.scroll-indicator {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f5f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #c75c2a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8491f;
+}
+
+/* Image hover effect */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
