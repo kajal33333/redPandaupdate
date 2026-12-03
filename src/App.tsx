@@ -1,3 +1,4 @@
+
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import WhyTravelWithUs from '@/components/WhyTravelWithUs';
@@ -13,9 +14,30 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/About/page';
 import AccommodationSection from '@/components/Accommodation/page';
-import MeetTheTeam from './components/MeetTheTeam';
-import CTASection from './components/CTASection';
+
+function SingalilaPage() {
+  return (
+    <div className="min-h-screen bg-stone-bg">
+      <Navbar />
+      <main>
+        <section
+          id="story"
+          className="min-h-screen bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/public/images/mountain-bg.webp')" }}
+        />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function App() {
+  const currentPath = window.location.pathname;
+
+  if (currentPath === '/singalila') {
+    return <SingalilaPage />;
+  }
+
   return (
     <div className="min-h-screen bg-stone-bg">
       <Navbar />
@@ -29,8 +51,6 @@ function App() {
         <Accommodation />
         <Tours />
         <Singalila />
-        <MeetTheTeam />
-        <CTASection />
         <Gallery />
         {/* <Reviews /> */}
         <FounderNote />
