@@ -19,50 +19,64 @@ const AboutSection = () => {
           </p>
 
           <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-          Perched on the misty ridges of <strong>Jaubari</strong>, a small village nestled on the <strong>India-Nepal border</strong> near <strong>Singalila National Park, Red Panda Outpost</strong> is an intimate homestay for travelers drawn to the wild, and the starting point for one of the most sought-after <strong>red panda tours in India.</strong> 
+            Perched on the misty ridges of <strong>Jaubari</strong>,
+            a peaceful settlement nestled on the high India-Nepal
+            border near <strong>Singalila National Park</strong>,
+            Red Panda Outpost is an intimate eco-retreat tailored
+            for travelers drawn to untouched nature, high-altitude
+            stillness, and world-renowned red panda conservation
+            expeditions in India.
           </p>
 
           <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-          The landscape is home to one of the Eastern Himalayas' most elusive and enchanting creatures: the <strong>red panda</strong>. These gentle animals make their homes in the region's high-altitude forests, moving discreetly among the bamboo, rhododendron and oak trees.
+            This misty landscape is home to one of the Eastern
+            Himalayas’ most elusive and enchanting creatures: the
+            red panda. These gentle, arboreal animals thrive in
+            high-altitude forests, moving discreetly among
+            old-growth bamboo, mossy rhododendron, and towering
+            oak trees.
           </p>
 
           <p  className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-          To honor these arboreal inhabitants, and drawing inspiration from the numerous army outposts that stand like quiet sentinels across the remote frontiers of our nation, we have named our homestay <strong>Red Panda Outpost</strong>.
+            To honor these shy forest inhabitants and drawing
+            inspiration from the historic army outposts stationed
+            across our remote frontiers, we have named our homestay
+            <strong> Red Panda Outpost</strong>. Once a simple
+            wooden teahouse stewarded by a local family with roots
+            tracing to Gorkha soldiers, this humble sanctuary
+            carries forward the spirit of shelter, hot sustenance,
+            and shared tales by the fire.
           </p>
 
-          <p  className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-          This remote retreat serves as a gateway to experiencing their world up close, and carries the legacy of the land; it was once a simple wooden teahouse run by a local family, whose roots trace back to Gorkha soldiers.
-          </p>
+          <blockquote className="about-quote">
+            “Guests are greeted with simple comforts like a hot
+            wholesome meal, a warm down-featherbed, a cosy fire
+            and the company of like-minded travelers. Here, you do
+            not simply pass through; you become part of a timeless
+            mountain story.”
+          </blockquote>
 
-          <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-  In the face of vast and remote terrains, soldiers rely on army outposts for rest, comfort, sustenance and shared stories. In the same spirit, Red Panda Outpost is a haven for explorers seeking the wild beauty of Singalila and its contiguous forests. After a day spent on a <strong>red panda tour</strong> through the mist-laden forests in search of a flash of red fur in the treetops, this humble sanctuary offers quiet refuge, and the chance to move with the rhythms of the mountains.
-</p>
-<p  className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-
-
-Guests are greeted with simple comforts like a hot meal, a warm bed, a cosy fire and the company of like minded travelers. Here, instead of simply passing through, you become part of a timeless story, woven into the fabric of this land.
-</p>
           {/* Feature Boxes */}
           <div className="about-features">
-          <div className="about-feature">
-  <span>🌿</span>
-  IMMERSIVE SINGALILA FOREST ESCAPES
-</div>
+            <div className="about-feature">
+              <span>⛰️</span>
+              DIRECT BORDER RIDGE TRAILHEADS
+            </div>
 
-<div className="about-feature">
-  <span>🐾</span>
-  SIGNATURE RED PANDA EXPEDITIONS
-</div>
+            <div className="about-feature">
+              <span>🔥</span>
+              HISTORIC WOODEN BUKHARI HEARTH
+            </div>
 
-<div className="about-feature">
-  <span>🏔️</span>
-  SECLUDED JAUBARI MOUNTAIN SETTING
-</div>
+            <div className="about-feature">
+              <span>🌱</span>
+              FARM-TO-TABLE ALPINE GASTRONOMY
+            </div>
 
-<div className="about-feature">
-  <span>🍲</span>
-  WARM LOCAL MOUNTAIN HOSPITALITY
-</div>
+            <div className="about-feature">
+              <span>🍃</span>
+              STRICT ZERO-PLASTIC SANCTUARY
+            </div>
           </div>
         </div>
 

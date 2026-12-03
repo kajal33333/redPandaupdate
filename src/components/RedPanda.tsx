@@ -1,5 +1,7 @@
-import { Leaf, Eye, Heart } from 'lucide-react';
+
+import { Leaf, Eye, Heart, ArrowRight } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
+import { useState } from 'react';
 
 const facts = [
   {
@@ -22,6 +24,7 @@ const facts = [
 export default function RedPanda() {
   const { ref: textRef, inView: textInView } = useInView<HTMLDivElement>();
   const { ref: imgRef, inView: imgInView } = useInView<HTMLDivElement>();
+  const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <section id="red-panda" className="py-24 md:py-32 bg-forest-900 relative overflow-hidden">
@@ -44,25 +47,59 @@ export default function RedPanda() {
             <p className="text-rust-300 text-sm tracking-[0.3em] uppercase mb-4 font-medium">
               About the Red Panda
             </p>
-            <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight mb-6 font-medium">
-              The fire fox of the Eastern Himalayas
-            </h2>
-            <div className="w-16 h-px bg-rust-400 mb-8" />
-            <p className="text-white/75 text-lg leading-relaxed mb-6 font-light">
-              The red panda (Ailurus fulgens fulgens), often called the fire fox,
-              is one of the most enchanting creatures of the Eastern Himalayas —
-              found across India, Nepal, Myanmar and Bhutan. With its fiery red
-              coat, masked face, and bushy ringed tail, it looks like a character
-              straight out of a storybook.
-            </p>
-            <p className="text-white/75 text-lg leading-relaxed mb-10 font-light">
-              These gentle animals make their homes in the region's high-altitude
-              forests, moving discreetly among the bamboo, rhododendron and oak
-              trees. Singalila National Park is one of the last remaining
-              strongholds where you can observe them in the wild.
-            </p>
 
-            <div className="space-y-5">
+            {/* <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight mb-6 font-medium">
+              The fire fox of the Eastern Himalayas
+            </h2> */}
+
+            <div className="w-16 h-px bg-rust-400 mb-8" />
+
+            <div className="space-y-6">
+              <p className="text-white/75 text-lg leading-relaxed font-light">
+                The <strong className="font-semibold text-white">red panda</strong> (<em>Ailurus fulgens fulgens</em>), often called the <strong className="font-semibold text-white">fire fox</strong>, is one of the most enchanting creatures of the Eastern Himalayas, found across India, Nepal, Myanmar and Bhutan. With its <strong className="font-semibold text-white">fiery red coat, masked face, and bushy ringed tail</strong>, it looks like a cute character straight out of a storybook.
+              </p>
+
+              <p className="text-white/75 text-lg leading-relaxed font-light">
+                Solitary and shy, red pandas spend most of their time high up in the canopy, moving gracefully through the branches. They are mostly <strong className="font-semibold text-white">crepuscular</strong>, meaning they are most active during the early morning and late afternoon. Despite their classification as carnivores, <strong className="font-semibold text-white">they are primarily bamboo eaters</strong>, though they also snack on Rhododendron flowers, fruits, berries, mushrooms, and even small insects.
+              </p>
+
+              <div
+                className={`grid transition-all duration-700 ease-in-out ${
+                  isExpanded
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden min-h-0">
+                  <div className="space-y-6">
+                    <p className="text-white/75 text-lg leading-relaxed font-light">
+                      The red panda is the sole survivor of the Ailurus family (derived from the Greek word meaning “cat”). When threatened, they stand on their <strong className="font-semibold text-white">hind legs</strong> to appear larger — a charming yet fierce display from such a small creature. In the dense forests of <strong className="font-semibold text-white">Singalila National Park</strong>, they find refuge amidst the challenges brought about by habitat loss due to human activities and fragmentation, predators like leopards and feral dogs, disease, poaching and climate change.
+                    </p>
+
+                    <p className="text-white/75 text-lg leading-relaxed font-light">
+                      Once found abundantly across Eurasia, <strong className="font-semibold text-white">Singalila National Park and Tinchule Forest</strong> are one of the last strongholds of this endangered species, offering a rare chance to glimpse these elusive creatures in the wild. This arboreal creature thrives only in pristine, high-altitude forests. With careful tracking and patient observation, <strong className="font-semibold text-white">catching even a fleeting glimpse of a red panda in the wild is a once-in-a-lifetime encounter</strong>, a reminder of how precious, resilient yet fragile this species truly is.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+  type="button"
+  onClick={() => setIsExpanded(!isExpanded)}
+  className="mt-6 flex items-center gap-2 text-rust-300 hover:text-white text-sm tracking-widest uppercase font-medium transition-all duration-300 group"
+  aria-expanded={isExpanded}
+>
+  {isExpanded ? 'Read Less' : 'Read More'}
+  <ArrowRight
+    size={16}
+    className={`transition-transform duration-300 ${
+      isExpanded ? 'rotate-180' : 'group-hover:translate-x-1'
+    }`}
+  />
+</button>
+
+            <div className="space-y-5 mt-10">
               {facts.map((fact, idx) => {
                 const Icon = fact.icon;
                 return (
