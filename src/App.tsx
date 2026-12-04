@@ -17,8 +17,11 @@ import AboutSection from '@/components/About/page';
 
 import MeetTheTeam from './components/MeetTheTeam';
 import CTASection from './components/CTASection';
-import AccommodationPage from './components/accommodation/page';
+
 import Accommodation from './components/HomeAccommodation';
+import AccommodationPage from './components/accommodation-at-red-panda/page';
+import SingalilaPages from './components/singalila-national-park/page';
+
 
 
 function SingalilaPage() {
@@ -26,11 +29,7 @@ function SingalilaPage() {
     <div className="min-h-screen bg-stone-bg">
       <Navbar />
       <main>
-        <section
-          id="story"
-          className="min-h-screen bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/mountain-bg.webp')" }}
-        />
+        <SingalilaPages />
       </main>
       <Footer />
     </div>
@@ -77,15 +76,15 @@ function ContactRoute() {
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
-  if (currentPath === '/singalila') {
+  if (currentPath === '/singalila-national-park') {
     return <SingalilaPage />;
   }
 
-  if (currentPath === '/accommodation') {
+  if (currentPath === '/accommodation-at-red-panda') {
     return <AccommodationRoute />;
   }
 
-  if(currentPath == "/contact"){
+  if(currentPath == "/contact-us"){
     return <ContactRoute />;
   }
 

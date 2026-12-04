@@ -82,17 +82,17 @@ const AboutSection = () => {
 
         {/* Right Image */}
         <div className="about-visual">
-          <div className="about-image-wrapper">
-            <img
-              src="./images/panda.webp"
-              alt="Red panda in the lush forests of the Eastern Himalayas"
-              className="about-image"
-            />
+        <div className="about-image-wrapper w-full relative">
+    <img
+      src="./images/about.webp"
+      alt="Red Panda Outpost - Mountain views and accommodation"
+      className="about-image w-full h-auto rounded-[10px] ]"
+    />
 
-            <span className="about-image-label">
-              WILD INHABITANT
-            </span>
-          </div>
+    <span className="about-image-label">
+      WILD INHABITANT
+    </span>
+  </div>
 
           {/* Ethical Pledge Card */}
           <div className="about-pledge">

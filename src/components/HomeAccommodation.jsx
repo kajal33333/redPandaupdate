@@ -22,31 +22,37 @@ const amenities = [
 const rooms = [
   {
     img: "/images/living-room-fireplace.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "The Fireside Lounge",
     desc: "Enjoy cosy wooden interiors and warm evenings by the fireplace.",
   },
   {
     img: "/images/bedroom-interior.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "The Mountain Retreat",
     desc: "Relax in comfortable rooms surrounded by the beauty of the Himalayas.",
   },
   {
     img: "/images/red-panda-food4.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Flavours of the Himalayas",
     desc: "Savour fresh home-style meals with authentic Himalayan flavours.",
   },
   {
     img: "/images/exterior-evening-view.webp",
+    alt:"Red Panda Outpost accommodation and dining facilities",
     title: "The Himalayan Homestead",
     desc: "Enjoy serene mountain views and charming traditional Himalayan architecture."
   },
   {
     img: "/images/red-pnda-acco2.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Warm Wooden Interiors",
     desc: "Relax in cosy wooden interiors and enjoy warm, peaceful evenings by the fireplace.",
   },
   {
     img: "/images/red-pnda-acco1.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Comfort in the Mountains",
     desc: "Enjoy comfortable stays with warm interiors and a serene mountain atmosphere.",
   },
