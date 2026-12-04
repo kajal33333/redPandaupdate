@@ -1,91 +1,76 @@
 
-import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import SafariEnquiryPopup from "./popup";
+
 
 const navLinks = [
-
-  
-  
-  // { label: 'How to Reach', href: '/how-to-reach' },
-  
-  
-
-  { label: 'Accommodation', href: '/accommodation-at-red-panda' },
-  { label: 'Singalila National Park', href: '/singalila-national-park' },
- { label: 'Red Panda Expedition', href: '/tours' },
-  { label: 'Red Panda Expedition', href: '#tours' },
-  { label: 'Contact Us', href: '/contact-us' },
-
+  { label: "Accommodation", href: "/accommodation-at-red-panda" },
+  { label: "Singalila National Park", href: "/singalila-national-park" },
+  { label: "Red Panda Expedition", href: "/tours" },
+  { label: "Red Panda Expedition", href: "#tours" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Navbar() {
-  // const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  // useEffect(() => {
-  //   const onScroll = () => {
-  //     const isSingalilaPage = window.location.pathname === '/singalila';
-  //     setScrolled(isSingalilaPage || window.scrollY > 80);
-  //   };
-
-  //   onScroll();
-  //   window.addEventListener('scroll', onScroll);
-
-  //   return () => window.removeEventListener('scroll', onScroll);
-  // }, []);
+  const [showPopup, setShowPopup] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    document.body.style.overflow =
+      mobileOpen || showPopup ? "hidden" : "";
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, showPopup]);
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
 
-    if (href.startsWith('/')) {
+    if (href.startsWith("/")) {
       window.location.href = href;
       return;
     }
 
-    if (href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-  
     const el = document.querySelector(href);
-  
+
     if (el) {
       el.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+        behavior: "smooth",
+        block: "start",
       });
     }
   };
 
+  const openBookingPopup = () => {
+    setMobileOpen(false);
+    setShowPopup(true);
+  };
+
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#292923] backdrop-blur-md py-3 shadow-lg shadow-black/20">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <header className="fixed left-0 right-0 top-0 z-50 w-full bg-[#292923] py-3 shadow-lg shadow-black/20 backdrop-blur-md">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
 
+          {/* Logo */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick('#home');
+              handleNavClick("#home");
             }}
-            className="flex items-center shrink-0"
+            className="flex shrink-0 items-center"
           >
             <img
               src="/images/logo-redpanda.webp"
               alt="Red Panda Outpost"
-              className="w-[180px] sm:w-[230px] lg:w-[260px] xl:w-[280px] h-auto object-contain invert"
+              className="h-auto w-[180px] object-contain invert sm:w-[230px] lg:w-[260px] xl:w-[280px]"
             />
           </a>
 
-          <ul className="hidden lg:flex items-center gap-4 xl:gap-7">
+          {/* Desktop Navigation */}
+          <ul className="hidden items-center gap-4 lg:flex xl:gap-7">
             {navLinks.map((link, index) => (
               <li key={`${link.label}-${index}`}>
                 <a
@@ -94,31 +79,30 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className="text-sm font-medium text-white/90 hover:text-rust-300 transition-colors duration-300 relative group whitespace-nowrap"
+                  className="group relative whitespace-nowrap text-sm font-medium text-white/90 transition-colors duration-300 hover:text-[#d99a72]"
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-rust-400 transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#c75c2a] transition-all duration-300 group-hover:w-full" />
                 </a>
               </li>
             ))}
           </ul>
 
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#contact');
-            }}
-            className="hidden lg:inline-flex items-center justify-center px-4 xl:px-6 py-2.5 bg-rust-500 hover:bg-rust-600 text-white text-sm font-medium rounded-sm whitespace-nowrap transition-all duration-300"
-          >
-            Book Your Stay
-          </a>
-
+          {/* Desktop Book Button */}
           <button
             type="button"
-            className="lg:hidden flex items-center justify-center text-white p-2 rounded-md hover:bg-white/10 transition-colors"
+            onClick={openBookingPopup}
+            className="hidden whitespace-nowrap rounded-sm bg-[#c75c2a] px-4 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-[#a84920] lg:inline-flex xl:px-6"
+          >
+            Book Your Stay
+          </button>
+
+          {/* Mobile Toggle */}
+          <button
+            type="button"
+            className="flex items-center justify-center rounded-md p-2 text-white transition-colors hover:bg-white/10 lg:hidden"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
@@ -127,20 +111,22 @@ export default function Navbar() {
         </nav>
       </header>
 
+      {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileOpen
-            ? 'opacity-100 visible'
-            : 'opacity-0 invisible pointer-events-none'
-          }`}
+        className={`fixed inset-0 z-40 transition-all duration-300 lg:hidden ${
+          mobileOpen
+            ? "visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
+        }`}
       >
         <div
-          className="absolute inset-0 bg-stone-dark"
+          className="absolute inset-0 bg-[#292923]"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
 
-        <nav className="relative h-full w-full flex flex-col items-center justify-start gap-6 px-6 pt-24 pb-8 overflow-y-auto">
+        <nav className="relative flex h-full w-full flex-col items-center justify-start gap-6 overflow-y-auto px-6 pb-8 pt-28">
           {navLinks.map((link, index) => (
             <a
               key={`${link.label}-${index}`}
@@ -149,24 +135,29 @@ export default function Navbar() {
                 e.preventDefault();
                 handleNavClick(link.href);
               }}
-              className="font-serif text-xl sm:text-2xl text-white/90 hover:text-rust-300 transition-colors text-center"
+              className="text-center font-serif text-xl text-white/90 transition-colors hover:text-[#d99a72] sm:text-2xl"
             >
               {link.label}
             </a>
           ))}
 
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#contact');
-            }}
-            className="mt-3 inline-flex items-center justify-center px-8 py-3 bg-rust-500 hover:bg-rust-600 text-white text-sm font-medium rounded-sm transition-colors"
+          {/* Mobile Book Button */}
+          <button
+            type="button"
+            onClick={openBookingPopup}
+            className="mt-3 inline-flex items-center justify-center rounded-sm bg-[#c75c2a] px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-[#a84920]"
           >
             Book Your Stay
-          </a>
+          </button>
         </nav>
       </div>
+
+      {/* Booking Popup */}
+      {showPopup && (
+        <SafariEnquiryPopup
+          onClose={() => setShowPopup(false)}
+        />
+      )}
     </>
   );
 }

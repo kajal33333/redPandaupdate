@@ -76,7 +76,7 @@ export default function Story() {
               on the hearts and minds of those who witness it.
             </p>
              <a
-              href="/singalila"
+              href="/singalila-national-park"
               className="inline-block mt-2 text-rust-500 hover:text-stone-dark border-b border-rust-400 pb-1 text-sm tracking-widest uppercase font-medium transition-colors duration-300"
             >
               Read More →
