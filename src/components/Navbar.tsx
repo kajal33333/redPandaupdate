@@ -4,12 +4,14 @@ import { Menu, X } from "lucide-react";
 import SafariEnquiryPopup from "./popup";
 
 
+
+
 const navLinks = [
-  { label: "Accommodation", href: "/accommodation-at-red-panda" },
-  { label: "Singalila National Park", href: "/singalila-national-park" },
-  { label: "Red Panda Expedition", href: "/tours" },
-  { label: "Red Panda Expedition", href: "#tours" },
-  { label: "Contact Us", href: "/contact-us" },
+   label: 'Accommodation', href: '/accommodation-at-red-panda' },
+  { label: 'Singalila National Park', href: '/singalila-national-park' },
+ { label: 'Red Panda Expedition', href: '/red-panda-expedition' },
+  // { label: 'Red Panda Expedition', href: '#tours' },
+  { label: 'Contact Us', href: '/contact-us' },
 ];
 
 export default function Navbar() {
