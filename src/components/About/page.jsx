@@ -19,14 +19,14 @@ const AboutSection = () => {
           </p>
 
           <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-            Perched on the misty ridges of <strong>Jaubari</strong>,
-            a peaceful settlement nestled on the high India-Nepal
-            border near <strong>Singalila National Park</strong>,
-            Red Panda Outpost is an intimate eco-retreat tailored
-            for travelers drawn to untouched nature, high-altitude
-            stillness, and world-renowned red panda conservation
-            expeditions in India.
-          </p>
+  Perched on the misty ridges of <span className="text-rust-500">Jaubari</span>,
+  a peaceful settlement nestled on the high India-Nepal
+  border near <span className="text-rust-500">Singalila National Park</span>,
+  Red Panda Outpost is an intimate eco-retreat tailored
+  for travelers drawn to untouched nature, high-altitude
+  stillness, and world-renowned red panda conservation
+  expeditions in India.
+</p>
 
           <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
             This misty landscape is home to one of the Eastern
@@ -41,7 +41,7 @@ const AboutSection = () => {
             To honor these shy forest inhabitants and drawing
             inspiration from the historic army outposts stationed
             across our remote frontiers, we have named our homestay
-            <strong> Red Panda Outpost</strong>. Once a simple
+            <span className="text-rust-500"> Red Panda Outpost</span>. Once a simple
             wooden teahouse stewarded by a local family with roots
             tracing to Gorkha soldiers, this humble sanctuary
             carries forward the spirit of shelter, hot sustenance,
