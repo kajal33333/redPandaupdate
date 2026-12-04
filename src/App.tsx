@@ -1,3 +1,4 @@
+
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import WhyTravelWithUs from '@/components/WhyTravelWithUs';
@@ -21,8 +22,8 @@ import CTASection from './components/CTASection';
 import Accommodation from './components/HomeAccommodation';
 import AccommodationPage from './components/accommodation-at-red-panda/page';
 import SingalilaPages from './components/singalila-national-park/page';
-
-
+import HowToReachPage from './components/HowToReachPage';
+import RedPandaExpeditionPage from './components/RedPandaExpeditionPage';
 
 function SingalilaPage() {
   return (
@@ -72,7 +73,6 @@ function ContactRoute() {
   );
 }
 
-
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
@@ -80,11 +80,22 @@ function App() {
     return <SingalilaPage />;
   }
 
+  if (currentPath === '/how-to-reach') {
+    return <HowToReachPage />;
+  }
+
+  if (
+    currentPath === '/tours' ||
+    currentPath === '/red-panda-expedition'
+  ) {
+    return <RedPandaExpeditionPage />;
+  }
+
   if (currentPath === '/accommodation-at-red-panda') {
     return <AccommodationRoute />;
   }
 
-  if(currentPath == "/contact-us"){
+  if (currentPath === '/contact-us') {
     return <ContactRoute />;
   }
 
@@ -102,7 +113,6 @@ function App() {
         <CTASection />
         <MeetTheTeam />
         <WhyTravelWithUs />
-        
         <RedPanda />
         <Story />
         {/* <Accommodation /> */}

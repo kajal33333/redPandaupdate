@@ -3,27 +3,36 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
+
+  
+  
+  // { label: 'How to Reach', href: '/how-to-reach' },
+  
+  
+
   { label: 'Accommodation', href: '/accommodation-at-red-panda' },
   { label: 'Singalila National Park', href: '/singalila-national-park' },
- 
+ { label: 'Red Panda Expedition', href: '/tours' },
   { label: 'Red Panda Expedition', href: '#tours' },
   { label: 'Contact Us', href: '/contact-us' },
+
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  // const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 80);
-    };
+  // useEffect(() => {
+  //   const onScroll = () => {
+  //     const isSingalilaPage = window.location.pathname === '/singalila';
+  //     setScrolled(isSingalilaPage || window.scrollY > 80);
+  //   };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll);
+  //   onScroll();
+  //   window.addEventListener('scroll', onScroll);
 
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  //   return () => window.removeEventListener('scroll', onScroll);
+  // }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
@@ -33,23 +42,14 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (href: string) => {
     setMobileOpen(false);
-  
-    if (href === '/contact-us') {
+
+    if (href.startsWith('/')) {
       window.location.href = href;
       return;
     }
-  
-    if (href === '/accommodation-at-red-panda' || href === '/contact') {
-      window.location.href = href;
-      return;
-    }
-    if (href === '/singalila-national-park' || href === '/contact') {
-      window.location.href = href;
-      return;
-    }
-    
+
     if (href === '#') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -67,17 +67,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Navbar */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-stone-dark/95 backdrop-blur-md py-3 shadow-lg shadow-black/20'
-            : 'bg-transparent py-3 sm:py-5'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#292923] backdrop-blur-md py-3 shadow-lg shadow-black/20">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
 
-          {/* Logo */}
           <a
             href="#home"
             onClick={(e) => {
@@ -93,7 +85,6 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Desktop Navigation */}
           <ul className="hidden lg:flex items-center gap-4 xl:gap-7">
             {navLinks.map((link, index) => (
               <li key={`${link.label}-${index}`}>
@@ -106,14 +97,12 @@ export default function Navbar() {
                   className="text-sm font-medium text-white/90 hover:text-rust-300 transition-colors duration-300 relative group whitespace-nowrap"
                 >
                   {link.label}
-
                   <span className="absolute -bottom-1 left-0 w-0 h-px bg-rust-400 transition-all duration-300 group-hover:w-full" />
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Desktop CTA */}
           <a
             href="#contact"
             onClick={(e) => {
@@ -125,7 +114,6 @@ export default function Navbar() {
             Book Your Stay
           </a>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             className="lg:hidden flex items-center justify-center text-white p-2 rounded-md hover:bg-white/10 transition-colors"
@@ -139,24 +127,20 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
-          mobileOpen
+        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileOpen
             ? 'opacity-100 visible'
             : 'opacity-0 invisible pointer-events-none'
-        }`}
+          }`}
       >
-        {/* Mobile Background */}
-       <div
-  className="absolute inset-0 bg-stone-dark"
-  onClick={() => setMobileOpen(false)}
-  aria-hidden="true"
-/>
+        <div
+          className="absolute inset-0 bg-stone-dark"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
 
-        {/* Mobile Links */}
-       <nav className="relative h-full w-full flex flex-col items-center justify-start gap-6 px-6 pt-24 pb-8 overflow-y-auto">
+        <nav className="relative h-full w-full flex flex-col items-center justify-start gap-6 px-6 pt-24 pb-8 overflow-y-auto">
           {navLinks.map((link, index) => (
             <a
               key={`${link.label}-${index}`}
