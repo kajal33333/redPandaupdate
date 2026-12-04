@@ -85,7 +85,7 @@ export default function Gallery() {
 <div className="mt-12 text-center">
   <a
     href="/contact"
-    className="inline-flex items-center gap-2 rounded-md bg-forest-700 px-8 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-forest-800 hover:shadow-lg"
+    className="inline-flex items-center gap-2 rounded-md bg-rust-500 px-8 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-rust-600 hover:shadow-lg"
   >
     Explore Gallery
     <ArrowRight

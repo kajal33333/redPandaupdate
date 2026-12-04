@@ -3,13 +3,19 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  // { label: 'Home', href: '/' },
-  { label: 'Accommodation', href: '/accommodation' },
-  { label: 'Singalila National Park', href: '/singalila' },
-  { label: 'How to Reach', href: '/how-to-reach' },
-  { label: 'Red Panda Expedition', href: '/tours' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Contact Us', href: '/contact' },
+
+  
+  
+  // { label: 'How to Reach', href: '/how-to-reach' },
+  
+  
+
+  { label: 'Accommodation', href: '/accommodation-at-red-panda' },
+  { label: 'Singalila National Park', href: '/singalila-national-park' },
+ { label: 'Red Panda Expedition', href: '/tours' },
+  { label: 'Red Panda Expedition', href: '#tours' },
+  { label: 'Contact Us', href: '/contact-us' },
+
 ];
 
 export default function Navbar() {
@@ -48,9 +54,9 @@ export default function Navbar() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-
+  
     const el = document.querySelector(href);
-
+  
     if (el) {
       el.scrollIntoView({
         behavior: 'smooth',

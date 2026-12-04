@@ -1,4 +1,8 @@
 
+
+
+
+
 import React, { useState } from "react";
 import {
   BedDouble,
@@ -18,31 +22,37 @@ const amenities = [
 const rooms = [
   {
     img: "/images/living-room-fireplace.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "The Fireside Lounge",
     desc: "Enjoy cosy wooden interiors and warm evenings by the fireplace.",
   },
   {
     img: "/images/bedroom-interior.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "The Mountain Retreat",
     desc: "Relax in comfortable rooms surrounded by the beauty of the Himalayas.",
   },
   {
     img: "/images/red-panda-food4.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Flavours of the Himalayas",
     desc: "Savour fresh home-style meals with authentic Himalayan flavours.",
   },
   {
     img: "/images/exterior-evening-view.webp",
+    alt:"Red Panda Outpost accommodation and dining facilities",
     title: "The Himalayan Homestead",
     desc: "Enjoy serene mountain views and charming traditional Himalayan architecture."
   },
   {
     img: "/images/red-pnda-acco2.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Warm Wooden Interiors",
     desc: "Relax in cosy wooden interiors and enjoy warm, peaceful evenings by the fireplace.",
   },
   {
     img: "/images/red-pnda-acco1.webp",
+    alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Comfort in the Mountains",
     desc: "Enjoy comfortable stays with warm interiors and a serene mountain atmosphere.",
   },
@@ -112,7 +122,7 @@ export default function Accommodation() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         {/* Section Heading */}
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-[#a96343] md:text-sm">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-rust-500 md:text-sm">
             Your Mountain Stay
           </p>
 
@@ -120,7 +130,7 @@ export default function Accommodation() {
           Accommodation and Food
           </h2>
 
-          <div className="mx-auto mb-6 h-px w-16 bg-[#a96343]" />
+          <div className="mx-auto mb-6 h-px w-16 bg-rust-500" />
 
           <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
           With just <strong>Six thoughtfully designed rooms, each with an attached bathroom, Red Panda Outpost</strong> remains true to its origins—modest yet inviting, intimate yet unpretentious. The heart of this space is the <strong>old wooden house.</strong>
@@ -141,7 +151,7 @@ export default function Accommodation() {
         {/* Accommodation & Food CTA */}
 <div className="mt-10 rounded-xl bg-[#203b2d] px-6 py-8 md:px-10 md:py-10">
 
-<p className="mb-3 text-xs font-semibold tracking-[3px] text-[#d7b18a]">
+<p className="mb-3 text-xs font-semibold tracking-[3px] text-rust-500">
   STAY • SAVOUR • EXPERIENCE
 </p>
 
@@ -161,7 +171,7 @@ export default function Accommodation() {
 
   <a
     href="/accommodation"
-    className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#d7b18a] px-6 py-3 text-sm font-semibold text-[#203b2d] transition-all duration-300 hover:bg-white"
+    className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-rust-500 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-rust-600"
   >
     Explore Our Experience
     <ArrowRight size={16} />
@@ -173,3 +183,4 @@ export default function Accommodation() {
     </section>
   );
 }
+
