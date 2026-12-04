@@ -85,7 +85,6 @@ function App() {
   }
 
   if (
-    currentPath === '/tours' ||
     currentPath === '/red-panda-expedition'
   ) {
     return <RedPandaExpeditionPage />;
