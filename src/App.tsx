@@ -14,28 +14,23 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/About/page';
 import AccommodationSection from '@/components/Accommodation/page';
-
-function SingalilaPage() {
-  return (
-    <div className="min-h-screen bg-stone-bg">
-      <Navbar />
-      <main>
-        <section
-          id="story"
-          className="min-h-screen bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/public/images/mountain-bg.webp')" }}
-        />
-      </main>
-      <Footer />
-    </div>
-  );
-}
+import SingalilaPage from '@/components/SingalilaPage';
+import HowToReachPage from '@/components/HowToReachPage';
+import RedPandaExpeditionPage from '@/components/RedPandaExpeditionPage';
 
 function App() {
   const currentPath = window.location.pathname;
 
   if (currentPath === '/singalila') {
     return <SingalilaPage />;
+  }
+
+  if (currentPath === '/how-to-reach') {
+    return <HowToReachPage />;
+  }
+
+  if (currentPath === '/tours' || currentPath === '/red-panda-expedition') {
+    return <RedPandaExpeditionPage />;
   }
 
   return (
