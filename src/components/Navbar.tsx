@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Accommodation', href: '/accommodation' },
-  { label: 'Singalila National Park', href: '#story' },
-  { label: 'Stay', href: '/accommodation' },
+  { label: 'Accommodation', href: '/accommodation-at-red-panda' },
+  { label: 'Singalila National Park', href: '/singalila-national-park' },
+ 
   { label: 'Red Panda Expedition', href: '#tours' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Contact Us', href: '/contact-us' },
 ];
 
 export default function Navbar() {
@@ -36,12 +36,16 @@ export default function Navbar() {
   const handleNavClick = (href) => {
     setMobileOpen(false);
   
-    if (href === '/contact') {
-      window.location.href = '/contact';
+    if (href === '/contact-us') {
+      window.location.href = href;
       return;
     }
   
-    if (href === '/accommodation' || href === '/contact') {
+    if (href === '/accommodation-at-red-panda' || href === '/contact') {
+      window.location.href = href;
+      return;
+    }
+    if (href === '/singalila-national-park' || href === '/contact') {
       window.location.href = href;
       return;
     }

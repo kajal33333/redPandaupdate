@@ -5,21 +5,21 @@ import React from "react";
 const teamMembers = [
   {
     name: "Yashojeet Bundela",
-    
+    alt : "Yashojeet Bundela",
     image: "/images/yashojeet.webp",
     description:
       "Yashojeet is a graduate from the first batch of PRONAT (Professional Naturalist Training Program) held in 2018. Over the years, he has worked in several national parks and tiger reserves across India. As a part of the Pugdundee team, he has travelled to many wildlife destinations throughout the country. Currently, he is posted as a manager cum naturalist at Red Panda Outpost, Jaubari, Nepal. As a nature lover, Yashojeet is deeply curious and enthusiastic about learning more about mountain wildlife, especially the red panda, as well as birds.",
   },
   {
     name: "Sagar",
-  
+  alt: "Sagar",
     image: "/images/sagar.webp",
     description:
       "Sagar BK is an experienced naturalist from Nepal, and his village is adjoining the renowned Chitwan National Park. With a strong background in wildlife conservation and nature interpretation, he brings in-depth knowledge of flora and fauna, enriching guest experiences through insightful and engaging guidance. Sagar is an experienced birding guide and even when not guiding guests enjoys birding to the fullest.",
   },
   {
     name: "Sandeep Tamang",
-   
+   alt :"Sandeep Tamang",
     image: "/images/sandeep.webp",
     description:
       "Sandeep was born and brought up in Maneybhanjyang, Darjeeling—popularly known as the Land of Landovers and the gateway to Singalila National Park and Sandakphu. He is a highly skilled chef with expertise in a wide range of cuisines including traditional Nepali food. Sandeep began his culinary career in 2008 and has worked in several places in India.In April 2025, he joined Pugdundee Safaris and was posted at Red Panda Outpost, Jaubari, located very close to his birthplace.",
