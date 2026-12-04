@@ -46,7 +46,7 @@ const MeetTheTeam = () => {
             <div
               key={member.name}
               tabIndex={0}
-              className="group relative h-[480px] cursor-pointer overflow-hidden rounded-2xl bg-[#172b20] outline-none focus-visible:ring-4 focus-visible:ring-[#c51e4a]/60 md:h-[540px]"
+              className="group relative h-[480px] cursor-pointer overflow-hidden rounded-2xl bg-[#172b20] outline-none focus-visible:ring-4 focus-visible:ring-[#c75c2a]/60 md:h-[540px]"
             >
               <img
                 src={member.image}
@@ -65,7 +65,7 @@ const MeetTheTeam = () => {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f1d15] via-[#0f1d15]/80 via-45% to-transparent to-80% opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none" />
 
               <div className="absolute inset-0 flex translate-y-4 flex-col justify-end p-7 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none">
-                <span className="mb-5 block h-1 w-12 rounded-full bg-[#c51e4a]" />
+                <span className="mb-5 block h-1 w-12 rounded-full bg-[#c75c2a]" />
                 <h3 className="font-serif text-3xl font-bold text-white">
                   {member.name}
                 </h3>

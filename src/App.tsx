@@ -1,19 +1,25 @@
-
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import WhyTravelWithUs from '@/components/WhyTravelWithUs';
 import Story from '@/components/Story';
 import RedPanda from '@/components/RedPanda';
-import Accommodation from '@/components/Accommodation';
+// import Accommodation from '@/components/Accommodation';
+import SustainabilityPageSection from '@/components/sustainability/page';
 import Tours from '@/components/Tours';
+import ContactPageSection from '@/components/contact-us/page';
 import Singalila from '@/components/Singalila';
-import Gallery from '@/components/Gallery';
-import Reviews from '@/components/Reviews';
+// import Gallery from '@/components/Gallery';
+// import Reviews from '@/components/Reviews';
 import FounderNote from '@/components/FounderNote';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/About/page';
-import AccommodationSection from '@/components/Accommodation/page';
+
+import MeetTheTeam from './components/MeetTheTeam';
+import CTASection from './components/CTASection';
+import AccommodationPage from './components/accommodation/page';
+import Accommodation from './components/HomeAccommodation';
+
 
 function SingalilaPage() {
   return (
@@ -23,7 +29,7 @@ function SingalilaPage() {
         <section
           id="story"
           className="min-h-screen bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/public/images/mountain-bg.webp')" }}
+          style={{ backgroundImage: "url('/images/mountain-bg.webp')" }}
         />
       </main>
       <Footer />
@@ -31,11 +37,60 @@ function SingalilaPage() {
   );
 }
 
+function AccommodationRoute() {
+  return (
+    <div className="min-h-screen bg-stone-bg">
+      <Navbar />
+      <main>
+        <AccommodationPage />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function SustainabilityRoute() {
+  return (
+    <div className="min-h-screen bg-stone-bg">
+      <Navbar />
+      <main>
+        <SustainabilityPageSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ContactRoute() {
+  return (
+    <div className="min-h-screen bg-stone-bg">
+      <Navbar />
+      <main>
+        <ContactPageSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+
 function App() {
-  const currentPath = window.location.pathname;
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
   if (currentPath === '/singalila') {
     return <SingalilaPage />;
+  }
+
+  if (currentPath === '/accommodation') {
+    return <AccommodationRoute />;
+  }
+
+  if(currentPath == "/contact"){
+    return <ContactRoute />;
+  }
+
+  if (currentPath === '/sustainability') {
+    return <SustainabilityRoute />;
   }
 
   return (
@@ -44,14 +99,17 @@ function App() {
       <main>
         <Hero />
         <AboutSection />
-        <AccommodationSection />
-        <WhyTravelWithUs />
-        <Story />
-        <RedPanda />
         <Accommodation />
+        <CTASection />
+        <MeetTheTeam />
+        <WhyTravelWithUs />
+        
+        <RedPanda />
+        <Story />
+        {/* <Accommodation /> */}
         <Tours />
         <Singalila />
-        <Gallery />
+        {/* <Gallery /> */}
         {/* <Reviews /> */}
         <FounderNote />
         <Contact />

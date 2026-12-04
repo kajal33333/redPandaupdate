@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Accommodation', href: '#accommodation' },
+  { label: 'Accommodation', href: '/accommodation' },
   { label: 'Singalila National Park', href: '#story' },
-  { label: 'Stay', href: '#accommodation' },
+  { label: 'Stay', href: '/accommodation' },
   { label: 'Red Panda Expedition', href: '#tours' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 export default function Navbar() {
@@ -35,14 +35,24 @@ export default function Navbar() {
 
   const handleNavClick = (href) => {
     setMobileOpen(false);
-
+  
+    if (href === '/contact') {
+      window.location.href = '/contact';
+      return;
+    }
+  
+    if (href === '/accommodation' || href === '/contact') {
+      window.location.href = href;
+      return;
+    }
+    
     if (href === '#') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-
+  
     const el = document.querySelector(href);
-
+  
     if (el) {
       el.scrollIntoView({
         behavior: 'smooth',

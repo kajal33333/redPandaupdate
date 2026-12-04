@@ -1,175 +1,341 @@
 
-import React, { useState } from "react";
+import React from "react";
 import {
   BedDouble,
   Flame,
+  Droplets,
+  Zap,
   UtensilsCrossed,
-  Bath,
+  Leaf,
+  Mountain,
   ArrowRight,
 } from "lucide-react";
 
-const amenities = [
-  { icon: BedDouble, label: "Wooden Interiors" },
-  { icon: Flame, label: "Fireside Evenings" },
-  { icon: UtensilsCrossed, label: "Local Cuisine" },
-  { icon: Bath, label: "Hot Water" },
-];
+const HERO_IMG = "/images/red-panda-outpost-singalila.webp";
 
 const rooms = [
   {
+    img: "/images/resort-bedroom.webp",
+    alt: "Twin bedroom at Red Panda Outpost",
+    title: "Thoughtful Comfort",
+    desc: "Warm, welcoming rooms designed for a peaceful mountain stay.",
+  },
+  {
     img: "/images/living-room-fireplace.webp",
+    alt: "Living room with bukhari fireplace",
     title: "The Fireside Lounge",
-    desc: "Enjoy cosy wooden interiors and warm evenings by the fireplace.",
+    desc: "Gather around the traditional bukhari and enjoy relaxed evenings.",
   },
   {
     img: "/images/bedroom-interior.webp",
-    title: "The Mountain Retreat",
-    desc: "Relax in comfortable rooms surrounded by the beauty of the Himalayas.",
+    alt: "Double bedroom at Red Panda Outpost",
+    title: "A Cozy Retreat",
+    desc: "Simple wooden interiors with the comfort of a home away from home.",
   },
-  {
-    img: "/images/red-panda-food4.webp",
-    title: "Flavours of the Himalayas",
-    desc: "Savour fresh home-style meals with authentic Himalayan flavours.",
-  },
-  {
-    img: "/images/exterior-evening-view.webp",
-    title: "The Himalayan Homestead",
-    desc: "Enjoy serene mountain views and charming traditional Himalayan architecture."
-  },
-  {
-    img: "/images/red-pnda-acco2.webp",
-    title: "Warm Wooden Interiors",
-    desc: "Relax in cosy wooden interiors and enjoy warm, peaceful evenings by the fireplace.",
-  },
-  {
-    img: "/images/red-pnda-acco1.webp",
-    title: "Comfort in the Mountains",
-    desc: "Enjoy comfortable stays with warm interiors and a serene mountain atmosphere.",
-  },
-
 ];
 
+const foodImages = [
+  {
+    img: "/images/red-panda-food5.webp",
+    alt: "Traditional local dish served in a brass bowl",
+    title: "Local Flavours",
+  },
+  {
+    img: "/images/red-panda-food2.webp",
+    alt: "Nepali thali with rice, curries and sides",
+    title: "Nepali Thali",
+  },
+  {
+    img: "/images/foody.webp",
+    alt: "Nepali meal with local vegetables and fruits",
+    title: "Fresh & Seasonal",
+  },
+];
 
+const facilities = [
+  {
+    icon: BedDouble,
+    title: "Six Thoughtful Rooms",
+    desc: "Intimate accommodation with attached bathrooms.",
+  },
+  {
+    icon: Flame,
+    title: "Warm Bukhari",
+    desc: "Traditional fireside evenings in an old wooden house.",
+  },
+  {
+    icon: Droplets,
+    title: "Hot Water",
+    desc: "Everyday comforts for a restful mountain stay.",
+  },
+  {
+    icon: Zap,
+    title: "Reliable Electricity",
+    desc: "Essential facilities in a remote mountain setting.",
+  },
+];
 
-function RoomCard({ img, title, desc }) {
-
-
+function SectionHeading({ eyebrow, children, light = false }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#e5e3d8] bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl">
-      {/* Room Image */}
-      <div className="h-64 overflow-hidden">
+    <div className="mb-7">
+      {eyebrow && (
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-rust-500">
+          {eyebrow}
+        </p>
+      )}
+
+      <h2
+        className={`border-l-4 border-rust-500 pl-4 font-serif text-3xl font-bold leading-tight md:text-4xl ${
+          light ? "text-white" : "text-[#242424]"
+        }`}
+      >
+        {children}
+      </h2>
+    </div>
+  );
+}
+
+function ImageCard({ item }) {
+  return (
+    <article className="group overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div className="h-[230px] overflow-hidden sm:h-[250px] md:h-[270px]">
         <img
-          src={img}
-          alt={title}
+          src={item.img}
+          alt={item.alt}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
-      {/* Room Details */}
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <h3 className="mb-3 font-serif text-2xl font-medium text-[#293b2e]">
-          {title}
+      <div className="border-b-2 border-transparent p-5 transition-colors duration-300 group-hover:border-rust-500">
+        <h3 className="mb-2 font-serif text-xl font-bold text-[#262626]">
+          {item.title}
         </h3>
 
-        <p className="text-sm font-light leading-relaxed text-[#62665d] md:text-base">
-  {desc}
-</p>
-
-        {/* Read More / Read Less */}
-       
-
-        {/* Amenities */}
-        <div className="mt-auto mt-6 flex flex-wrap gap-x-4 gap-y-3 border-t border-[#eee7dc] pt-5">
-          {amenities.map((am) => {
-            const Icon = am.icon;
-
-            return (
-              <div
-                key={am.label}
-                className="flex items-center gap-1.5 text-xs text-[#62665d]"
-              >
-                <Icon
-                  size={15}
-                  className="shrink-0 text-[#a96343]"
-                />
-                <span>{am.label}</span>
-              </div>
-            );
-          })}
-        </div>
+        {item.desc && (
+          <p className="text-sm leading-6 text-gray-600">{item.desc}</p>
+        )}
       </div>
     </article>
   );
 }
 
-export default function Accommodation() {
+export default function AccommodationPage() {
   return (
-    <section
-      id="accommodation"
-      className="relative overflow-hidden bg-gradient-to-b from-[#eef3e9] via-[#f8f7f0] to-[#f1eee4] py-16 md:py-24"
-    >
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        {/* Section Heading */}
-        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-[#a96343] md:text-sm">
-            Your Mountain Stay
+    <div className="bg-white">
+
+      {/* Hero */}
+      <section
+        className="relative h-[600px] w-full overflow-hidden bg-cover bg-fixed bg-center sm:h-[700px] lg:h-[850px]"
+        style={{ backgroundImage: `url(${HERO_IMG})` }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
+      </section>
+
+      {/* Introduction */}
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
+          <div>
+            <SectionHeading eyebrow="Welcome to our homestay">
+              Homestay Accommodation at Red Panda Outpost in Singalila
+            </SectionHeading>
+
+            <p className="text-base leading-8 text-gray-600">
+              With just Six thoughtfully designed rooms, each with an attached
+              bathroom, Red Panda Outpost remains true to its origins—modest
+              yet inviting, intimate yet unpretentious.
+            </p>
+          </div>
+
+          <div className="border-l border-gray-200 pl-6 lg:pl-10">
+            <p className="text-base leading-8 text-gray-600">
+              The heart of this space is the old wooden house, where guests
+              gather every evening around a bukhari-fire over wholesome,
+              home-cooked meals, sharing stories while sipping on local millet
+              liquor - tongba, as the wind carries echoes of distant trails.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Rooms */}
+      <section className="bg-[#f6f5f1] px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <SectionHeading eyebrow="Stay with us">
+                Spaces Made for Slow Living
+              </SectionHeading>
+
+              <p className="max-w-2xl text-sm leading-7 text-gray-600 md:text-base">
+                Discover the warmth of wooden interiors, cozy rooms and
+                welcoming spaces designed around the simplicity of mountain
+                life.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {rooms.map((room) => (
+              <ImageCard key={room.img} item={room} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comfort and Facilities */}
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHeading eyebrow="Comfort meets simplicity">
+              Everything You Need to Feel at Home
+            </SectionHeading>
+
+            <p className="mb-8 text-base leading-8 text-gray-600">
+              Here, comfort meets simplicity. Reliable electricity, heating,
+              and hot water ensure a restful stay, while the ever-changing
+              landscapes beyond your window invite quiet contemplation. Wake
+              to the call of the thrushes, set out on mist-laden trails, and
+              return to the warmth of a space that feels like home.
+            </p>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {facilities.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div key={item.title} className="flex gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-rust-50 text-rust-500">
+                      <Icon size={21} />
+                    </div>
+
+                    <div>
+                      <h3 className="mb-1 font-serif text-lg font-bold text-[#242424]">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-sm leading-6 text-gray-500">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="h-[380px] overflow-hidden md:h-[520px]">
+            <img
+              src="/images/living-room-fireplace.webp"
+              alt="Traditional bukhari fireplace at Red Panda Outpost"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Food */}
+      <section className="bg-[#f6f5f1] px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+            <div>
+              <SectionHeading eyebrow="A taste of the mountains">
+                Food at Red Panda Outpost
+              </SectionHeading>
+            </div>
+
+            <p className="text-sm leading-7 text-gray-600 md:text-base">
+              We believe food is a way to experience the culture of a place. In
+              line with our vision at Pugdundee Safaris, there is a strong
+              focus on fresh, seasonal produce and local ingredients.
+            </p>
+          </div>
+
+          <div className="my-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {foodImages.map((item) => (
+              <ImageCard key={item.img} item={item} />
+            ))}
+          </div>
+
+          <div className="grid gap-8 border-t border-gray-300 pt-8 md:grid-cols-2">
+            <div>
+              <div className="mb-3 flex items-center gap-3">
+                <UtensilsCrossed className="text-rust-500" size={22} />
+
+                <h3 className="font-serif text-xl font-bold text-[#242424]">
+                  Fresh, Local & Wholesome
+                </h3>
+              </div>
+
+              <p className="text-sm leading-7 text-gray-600">
+                Breakfast includes a spread of healthy options, along with a
+                selection of fresh fruit, freshly brewed orthodox tea and moka
+                pot coffee. For lunch each day, a comforting Nepali thali is
+                served, incorporating regional flavours and recipes inspired
+                by tea gardens and plantations that dot the neighbouring
+                areas and the mountain town of Darjeeling. Dinner includes a
+                spread of regional favourites, Indian and global options.
+                Guests can sit down to a sumptuous meal that includes
+                appetizers, soup and an optional main.
+              </p>
+            </div>
+
+            <div>
+              <div className="mb-3 flex items-center gap-3">
+                <Leaf className="text-rust-500" size={22} />
+
+                <h3 className="font-serif text-xl font-bold text-[#242424]">
+                  Responsible Dining
+                </h3>
+              </div>
+
+              <p className="text-sm leading-7 text-gray-600">
+                We have eliminated use of all single use plastic, tetra packs,
+                and ready-to-eat foods, in line with our ethos of sustainability
+                and our commitment to preserving the natural beauty of this
+                fragile ecosystem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing Section */}
+      <section className="relative overflow-hidden bg-[#222629] px-5 py-20 text-white md:px-8 md:py-28">
+        <div className="absolute -right-20 -top-24 opacity-[0.06]">
+          <Mountain size={350} strokeWidth={0.6} />
+        </div>
+
+        <div className="relative mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-rust-500">
+            Discover Singalila
           </p>
 
-          <h2 className="mb-6 font-serif text-4xl font-medium leading-tight text-stone-dark md:text-5xl">
-          Accommodation and Food
+          <h2 className="font-serif text-3xl font-bold leading-tight md:text-5xl">
+            More Than Just a Place to Stay
           </h2>
 
-          <div className="mx-auto mb-6 h-px w-16 bg-[#a96343]" />
-
-          <p className="text-base font-light leading-relaxed text-stone-dark/70 md:text-lg">
-          With just <strong>Six thoughtfully designed rooms, each with an attached bathroom, Red Panda Outpost</strong> remains true to its origins—modest yet inviting, intimate yet unpretentious. The heart of this space is the <strong>old wooden house.</strong>
+          <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-white/75 md:text-base">
+            At Red Panda Outpost, we welcome those who seek more than just a
+            place to stay - those who long for the silence of the mountains,
+            the camaraderie of the trail, and the rare privilege of walking
+            among these rare, endangered creatures. Whether you come seeking
+            the red panda or hope to discover the abundance of endemic flora
+            and fauna unique to this region, our outpost offers you a
+            front-row seat to the magic of Singalila National Park and
+            the surrounding region.
           </p>
+
+          <a
+            href="/contact"
+            className="mt-9 inline-flex items-center gap-3 rounded-full bg-rust-500 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-rust-600"
+          >
+            Enquire About Your Stay
+            <ArrowRight size={18} />
+          </a>
         </div>
-
-        {/* Room Cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
-          {rooms.map((room) => (
-            <RoomCard
-              key={room.title}
-              img={room.img}
-              title={room.title}
-              desc={room.desc}
-            />
-          ))}
-        </div>
-        {/* Accommodation & Food CTA */}
-<div className="mt-10 rounded-xl bg-[#203b2d] px-6 py-8 md:px-10 md:py-10">
-
-<p className="mb-3 text-xs font-semibold tracking-[3px] text-[#d7b18a]">
-  STAY • SAVOUR • EXPERIENCE
-</p>
-
-<div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-
-  <div className="max-w-2xl">
-    <h3 className="font-serif text-2xl leading-snug text-white md:text-3xl">
-      Comfortable Stays & Flavours of the Himalayas
-    </h3>
-
-    <p className="mt-3 text-sm leading-7 text-white/75">
-      Settle into our cosy mountain rooms and savour freshly prepared
-      local meals. Experience the warmth, simplicity and hospitality
-      of Red Panda Outpost.
-    </p>
-  </div>
-
-  <a
-    href="/accommodation"
-    className="inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#d7b18a] px-6 py-3 text-sm font-semibold text-[#203b2d] transition-all duration-300 hover:bg-white"
-  >
-    Explore Our Experience
-    <ArrowRight size={16} />
-  </a>
-
-</div>
-</div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
