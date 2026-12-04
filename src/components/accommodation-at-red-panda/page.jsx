@@ -593,7 +593,7 @@ export default function AccommodationPage() {
               src="/images/living-room-fireplace.webp"
               alt="Traditional bukhari fireplace at Red Panda Outpost"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover rounded-lg"
             />
           </div>
         </div>

@@ -116,7 +116,7 @@ function App() {
         <Story />
         {/* <Accommodation /> */}
         <Tours />
-        <Singalila />
+       
         {/* <Gallery /> */}
         {/* <Reviews /> */}
         <FounderNote />
