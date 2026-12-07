@@ -20,7 +20,7 @@ export default function Story() {
             {/* Main Eastern Himalayas Image */}
             <div className="img-zoom rounded-sm overflow-hidden shadow-2xl">
               <img
-                src="/public/images/eastern-himalayas.webp"
+                src="/images/eastern-himalayas.webp"
                 alt="Eastern Himalayas mountain landscape"
                 className="w-full h-[520px] object-cover"
               />
@@ -29,7 +29,7 @@ export default function Story() {
             {/* Small Red Panda Image */}
             <div className="absolute -bottom-8 -right-4 lg:-right-8 w-48 h-48 lg:w-64 lg:h-64 rounded-sm overflow-hidden shadow-xl border-8 border-stone-bg hidden md:block">
               <img
-                src="/public/images/panda.webp"
+                src="/images/panda.webp"
                 alt="Red panda in its natural habitat"
                 className="w-full h-full object-cover"
               />

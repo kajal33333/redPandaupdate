@@ -14,12 +14,28 @@ const routes = [
     canonical: 'https://www.redpandaoutpost.com/',
   },
   {
-    route: '/accommodation',
+    route: '/accommodation-at-the-panda',
     title: 'Accommodation at Red Panda Outpost | Singalila Homestay',
     description:
       'Red Panda Outpost has six thoughtfully designed rooms, each with an attached bathroom, & remains true to its origins, modest yet inviting, intimate yet unpretentious.',
     keywords: 'Red Panda Outpost, Accommodation at Red Panda',
     canonical: 'https://www.redpandaoutpost.com/accommodation-at-red-panda',
+  },
+  {
+    route: '/singalila-national-park',
+    title: 'Singalila National Park | Red Panda Outpost',
+    description:
+      'Explore Singalila National Park in the Eastern Himalayas with Red Panda Outpost, home to red pandas, rich wildlife and stunning Himalayan views.',
+    keywords: 'Singalila National Park, Red Panda Outpost, Singalila Trek',
+    canonical: 'https://www.redpandaoutpost.com/singalila-national-park',
+  },
+  {
+    route: '/red-panda-expedition',
+    title: 'Red Panda Expedition in Singalila | Red Panda Outpost',
+    description:
+      'Join a guided Red Panda Expedition in Singalila National Park with Red Panda Outpost and experience the Eastern Himalayas up close.',
+    keywords: 'Red Panda Expedition, Red Panda Tours, Red Panda Outpost',
+    canonical: 'https://www.redpandaoutpost.com/red-panda-expedition',
   },
   {
     route: '/contact',
