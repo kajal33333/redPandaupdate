@@ -40,7 +40,7 @@ export default function Footer() {
     },
     {
       label: "Blog",
-      href: "/blog",
+      href: "https://www.redpandaoutpost.com/blog/",
     },
   ];
 
