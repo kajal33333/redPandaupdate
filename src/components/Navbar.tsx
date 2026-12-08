@@ -11,7 +11,7 @@ const navLinks = [
   { label: "Accommodation", href: "/accommodation-at-red-panda" },
   { label: "Singalila National Park", href: "/singalila-national-park" },
   { label: "Red Panda Expedition", href: "/red-panda-expedition" },
-  
+
   { label: "Contact Us", href: "/contact-us" },
 ];
 
@@ -57,11 +57,13 @@ export default function Navbar() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
 
           {/* Logo */}
+          {/* Logo */}
           <a
-            href="#home"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick("#home");
+              setMobileOpen(false);
+              window.location.href = "/";
             }}
             className="flex shrink-0 items-center"
           >
@@ -117,11 +119,10 @@ export default function Navbar() {
       {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
-        className={`fixed inset-0 z-40 transition-all duration-300 lg:hidden ${
-          mobileOpen
+        className={`fixed inset-0 z-40 transition-all duration-300 lg:hidden ${mobileOpen
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0"
-        }`}
+          }`}
       >
         <div
           className="absolute inset-0 bg-[#292923]"

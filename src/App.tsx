@@ -24,7 +24,7 @@ import AccommodationPage from './components/accommodation-at-red-panda/page';
 import SingalilaPages from './components/singalila-national-park/page';
 import HowToReachPage from './components/HowToReachPage';
 import RedPandaExpeditionPage from './components/RedPandaExpeditionPage';
-
+import Gallery from './components/Gallery';
 function SingalilaPage() {
   return (
     <div className="min-h-screen bg-stone-bg">
@@ -73,6 +73,18 @@ function ContactRoute() {
   );
 }
 
+  function GalleryRoute() {
+  return (
+    <div className="min-h-screen bg-stone-bg">
+      <Navbar />
+      <main>
+        <Gallery />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
@@ -101,6 +113,10 @@ function App() {
   if (currentPath === '/sustainability') {
     return <SustainabilityRoute />;
   }
+
+  if (currentPath === '/gallery') {
+  return <GalleryRoute />;
+}
 
   return (
     <div className="min-h-screen bg-stone-bg">

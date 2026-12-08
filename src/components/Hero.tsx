@@ -21,7 +21,7 @@ export default function Hero() {
       playsInline
       preload="auto"
     >
-      <source src="/images/panda-banner-video.mp4" type="video/mp4" />
+      <source src="/images/video1.mp4" type="video/mp4" />
     </video>
 
       {/* Dark Overlay */}

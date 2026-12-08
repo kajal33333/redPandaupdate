@@ -59,12 +59,10 @@ export default function HowToReachPage() {
         `}</style>
 
                 {/* ORIGINAL BANNER */}
-                <section className="w-full overflow-hidden bg-[#e9e5dc]">
-                    <img
-                        src="/images/how-to-reach-banner.webp"
-                        alt="How to reach Red Panda Outpost"
-                        className="block h-auto w-full object-contain"
-                    />
+                <section
+                    className="relative aspect-[1725/717] w-full overflow-hidden bg-fixed bg-[length:100%_100%] bg-center bg-no-repeat"
+                    style={{ backgroundImage: "url('/images/how-to-reach-banner.webp')" }}
+                >
                 </section>
 
                 {/* ORIGINAL HEADING AND INTRODUCTION */}

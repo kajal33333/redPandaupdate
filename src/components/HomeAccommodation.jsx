@@ -33,13 +33,13 @@ const rooms = [
     desc: "Relax in comfortable rooms surrounded by the beauty of the Himalayas.",
   },
   {
-    img: "/images/red-panda-food4.webp",
+    img: "/images/dining.webp",
     alt: "Red Panda Outpost accommodation and dining facilities",
     title: "Flavours of the Himalayas",
     desc: "Savour fresh home-style meals with authentic Himalayan flavours.",
   },
   {
-    img: "/images/exterior-evening-view.webp",
+    img: "/images/accomodation1.webp",
     alt:"Red Panda Outpost accommodation and dining facilities",
     title: "The Himalayan Homestead",
     desc: "Enjoy serene mountain views and charming traditional Himalayan architecture."
