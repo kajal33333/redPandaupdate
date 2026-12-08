@@ -45,10 +45,12 @@ export default function Footer() {
     {
       label: "Blog",
       href: "https://www.redpandaoutpost.com/blog/",
+
     },
     {
       label: "How to reach",
       href: "/how-to-reach"
+=
     },
 
   ];
