@@ -14,7 +14,7 @@ const routes = [
     canonical: 'https://www.redpandaoutpost.com/',
   },
   {
-    route: '/accommodation-at-the-panda',
+    route: '/accommodation-at-red-panda',
     title: 'Accommodation at Red Panda Outpost | Singalila Homestay',
     description:
       'Red Panda Outpost has six thoughtfully designed rooms, each with an attached bathroom, & remains true to its origins, modest yet inviting, intimate yet unpretentious.',
@@ -60,6 +60,22 @@ const routes = [
       'Red Panda Outpost is a sustainability travel initiative supporting up to 15 local families in an extremely remote area.',
     keywords: 'Red Panda Outpost',
     canonical: 'https://www.redpandaoutpost.com/sustainability',
+  },
+  {
+    route: '/gallery',
+    title: 'Gallery | Red Panda Outpost',
+    description:
+      'Explore the gallery of Red Panda Outpost, featuring wildlife, nature, accommodation and experiences in Singalila.',
+    keywords: 'Red Panda Outpost Gallery, Singalila Wildlife Gallery',
+    canonical: 'https://www.redpandaoutpost.com/gallery',
+  },
+  {
+    route: '/how-to-reach',
+    title: 'How to Reach Red Panda Outpost | Singalila',
+    description:
+      'Find out how to reach Red Panda Outpost in Jaubari near Singalila National Park.',
+    keywords: 'How to Reach Red Panda Outpost, Jaubari Travel Guide',
+    canonical: 'https://www.redpandaoutpost.com/how-to-reach',
   },
 ];
 
