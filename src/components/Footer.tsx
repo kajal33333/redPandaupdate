@@ -50,7 +50,6 @@ export default function Footer() {
     {
       label: "How to reach",
       href: "/how-to-reach"
-=
     },
 
   ];
