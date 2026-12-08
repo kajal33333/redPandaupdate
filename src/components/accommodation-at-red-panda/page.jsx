@@ -1,4 +1,3 @@
-
 // import React from "react";
 // import {
 //   BedDouble,
@@ -340,7 +339,6 @@
 //   );
 // }
 
-
 import React from "react";
 import {
   BedDouble,
@@ -352,8 +350,7 @@ import {
   Mountain,
   ArrowRight,
 } from "lucide-react";
-
-const HERO_IMG = "/images/red-panda-outpost-singalila.webp";
+const HERO_IMG = "/images/accomodation1.jpg";
 
 const SITE_URL = "https://www.redpandaoutpost.com";
 const PAGE_URL = `${SITE_URL}/accommodation-at-red-panda`;
@@ -471,7 +468,7 @@ function ImageCard({ item }) {
 
 export default function AccommodationPage() {
   return (
-    <div className="bg-white">
+    <div className="bg-white]">
       <title>{PAGE_TITLE}</title>
       <meta name="description" content={PAGE_DESC} />
       <meta name="keywords" content={PAGE_KEYWORDS} />
@@ -489,8 +486,9 @@ export default function AccommodationPage() {
       <meta name="twitter:image" content={`${SITE_URL}${HERO_IMG}`} />
 
       {/* Hero */}
+
       <section
-        className="relative h-[600px] w-full overflow-hidden bg-cover bg-fixed bg-center sm:h-[700px] lg:h-[850px]"
+        className="relative h-[350px] w-full overflow-hidden bg-cover bg-fixed bg-top sm:h-[500px] md:h-[650px] lg:h-[850px]"
         style={{ backgroundImage: `url(${HERO_IMG})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
@@ -506,8 +504,8 @@ export default function AccommodationPage() {
 
             <p className="text-base leading-8 text-gray-600">
               With just Six thoughtfully designed rooms, each with an attached
-              bathroom, Red Panda Outpost remains true to its origins—modest
-              yet inviting, intimate yet unpretentious.
+              bathroom, Red Panda Outpost remains true to its origins—modest yet
+              inviting, intimate yet unpretentious.
             </p>
           </div>
 
@@ -556,11 +554,11 @@ export default function AccommodationPage() {
             </SectionHeading>
 
             <p className="mb-8 text-base leading-8 text-gray-600">
-              Here, comfort meets simplicity. Reliable electricity, heating,
-              and hot water ensure a restful stay, while the ever-changing
-              landscapes beyond your window invite quiet contemplation. Wake
-              to the call of the thrushes, set out on mist-laden trails, and
-              return to the warmth of a space that feels like home.
+              Here, comfort meets simplicity. Reliable electricity, heating, and
+              hot water ensure a restful stay, while the ever-changing
+              landscapes beyond your window invite quiet contemplation. Wake to
+              the call of the thrushes, set out on mist-laden trails, and return
+              to the warmth of a space that feels like home.
             </p>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -590,7 +588,7 @@ export default function AccommodationPage() {
 
           <div className="h-[380px] overflow-hidden md:h-[520px]">
             <img
-              src="/images/living-room-fireplace.webp"
+              src="/images/fire.webp"
               alt="Traditional bukhari fireplace at Red Panda Outpost"
               loading="lazy"
               className="h-full w-full object-cover rounded-lg"
@@ -611,8 +609,8 @@ export default function AccommodationPage() {
 
             <p className="text-sm leading-7 text-gray-600 md:text-base">
               We believe food is a way to experience the culture of a place. In
-              line with our vision at Pugdundee Safaris, there is a strong
-              focus on fresh, seasonal produce and local ingredients.
+              line with our vision at Pugdundee Safaris, there is a strong focus
+              on fresh, seasonal produce and local ingredients.
             </p>
           </div>
 
@@ -636,12 +634,12 @@ export default function AccommodationPage() {
                 Breakfast includes a spread of healthy options, along with a
                 selection of fresh fruit, freshly brewed orthodox tea and moka
                 pot coffee. For lunch each day, a comforting Nepali thali is
-                served, incorporating regional flavours and recipes inspired
-                by tea gardens and plantations that dot the neighbouring
-                areas and the mountain town of Darjeeling. Dinner includes a
-                spread of regional favourites, Indian and global options.
-                Guests can sit down to a sumptuous meal that includes
-                appetizers, soup and an optional main.
+                served, incorporating regional flavours and recipes inspired by
+                tea gardens and plantations that dot the neighbouring areas and
+                the mountain town of Darjeeling. Dinner includes a spread of
+                regional favourites, Indian and global options. Guests can sit
+                down to a sumptuous meal that includes appetizers, soup and an
+                optional main.
               </p>
             </div>
 
@@ -682,13 +680,12 @@ export default function AccommodationPage() {
 
           <p className="mx-auto mt-6 max-w-3xl text-sm leading-8 text-white/75 md:text-base">
             At Red Panda Outpost, we welcome those who seek more than just a
-            place to stay - those who long for the silence of the mountains,
-            the camaraderie of the trail, and the rare privilege of walking
-            among these rare, endangered creatures. Whether you come seeking
-            the red panda or hope to discover the abundance of endemic flora
-            and fauna unique to this region, our outpost offers you a
-            front-row seat to the magic of Singalila National Park and
-            the surrounding region.
+            place to stay - those who long for the silence of the mountains, the
+            camaraderie of the trail, and the rare privilege of walking among
+            these rare, endangered creatures. Whether you come seeking the red
+            panda or hope to discover the abundance of endemic flora and fauna
+            unique to this region, our outpost offers you a front-row seat to
+            the magic of Singalila National Park and the surrounding region.
           </p>
 
           <a

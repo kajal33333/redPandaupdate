@@ -39,9 +39,20 @@ export default function Footer() {
       href: "/sustainability",
     },
     {
+      label: "Gallery",
+      href: "/gallery",
+    },
+    {
       label: "Blog",
       href: "https://www.redpandaoutpost.com/blog/",
+
     },
+    {
+      label: "How to reach",
+      href: "/how-to-reach"
+=
+    },
+
   ];
 
   const socialLinks = [
@@ -72,20 +83,20 @@ export default function Footer() {
 
       {/* About Pugdundee Safaris (white strip) */}
       {/* About Pugdundee Safaris (white strip) */}
-<div className="bg-white px-6 py-5 text-center md:py-6">
-  <div className="mx-auto max-w-5xl">
-    <h3 className="font-serif text-xl font-bold text-[#293b2d] md:text-2xl">
-      About Pugdundee Safaris
-    </h3>
+      <div className="bg-white px-6 py-5 text-center md:py-6">
+        <div className="mx-auto max-w-5xl">
+          <h3 className="font-serif text-xl font-bold text-[#293b2d] md:text-2xl">
+            About Pugdundee Safaris
+          </h3>
 
-    <p className="mt-1.5 text-sm leading-6 text-[#293b2d]">
-      Pugdundee Safaris brings together responsible travel and meaningful
-      wilderness encounters set in some of India’s most beautiful nature
-      destinations. We create journeys and experiences that stay with you
-      long after the safari ends.
-    </p>
-  </div>
-</div>
+          <p className="mt-1.5 text-sm leading-6 text-[#293b2d]">
+            Pugdundee Safaris brings together responsible travel and meaningful
+            wilderness encounters set in some of India’s most beautiful nature
+            destinations. We create journeys and experiences that stay with you
+            long after the safari ends.
+          </p>
+        </div>
+      </div>
 
       {/* Dark footer content */}
       <div className="pt-16 pb-8">

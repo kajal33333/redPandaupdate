@@ -280,15 +280,13 @@ export default function RedPandaExpeditionPage() {
             <main className="w-full pt-[64px]">
                 {/* HERO BANNER */}
 
-                <section className="w-full overflow-hidden">
-                    <img
-                        src="/images/tour-bg.webp"
-                        alt="Red Panda Expedition"
-                        fetchPriority="high"
-                        className="block h-auto w-full object-contain"
-                    />
+                <section
+                    className="relative aspect-[1725/717] w-full overflow-hidden bg-fixed bg-[length:100%_auto] bg-[position:center_56px] bg-no-repeat md:bg-[position:center_70px]"
+                    style={{ backgroundImage: "url('/images/tour-bg.webp')" }}
+                >
+                    {/* Dark Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10" />
                 </section>
-
 
                 {/* ITINERARY TIMELINE */}
                 <section
